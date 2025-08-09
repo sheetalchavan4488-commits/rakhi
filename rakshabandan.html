@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>😚 For My Brother 😚</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Dancing+Script&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to bottom, #dbeafe, #fef3c7);
+      font-family: 'Segoe UI', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .page {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+      padding: 20px;
+      position: relative;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    .page.active {
+      display: flex;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      color: #c0396b;
+      margin-bottom: 10px;
+      font-family: 'Dancing Script', cursive;
+    }
+
+    p {
+      font-size: 1.2rem;
+      color: #333;
+      max-width: 600px;
+      margin-bottom: 20px;
+      line-height: 1.6;
+      font-family: 'Dancing Script', cursive;
+    }
+
+    img {
+      max-width: 320px;
+      border-radius: 12px;
+      margin: 20px 0;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .btn, .button {
+      padding: 10px 20px;
+      font-size: 1rem;
+      background-color: #e17076;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 20px;
+    }
+
+    .btn:hover, .button:hover {
+      background-color: #c0396b;
+    }
+
+    .slider-container {
+      position: relative;
+      width: 80%;
+      max-width: 320px;
+      margin: 0 auto;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+
+    .slider {
+      display: flex;
+      width: 100%;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .slider img {
+      flex: 0 0 auto;
+      width: 100%;
+      scroll-snap-align: center;
+      margin-right: 10px;
+    }
+
+    .falling {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh);
+        opacity: 0;
+      }
+    }
+
+    .typing {
+      border-right: .1em solid #333;
+      white-space: nowrap;
+      overflow: hidden;
+      width: 0;
+      animation: typing 4s steps(60, end) forwards, blink 0.7s step-end infinite;
+      font-family: 'Pacifico', cursive;
+    }
+
+    @keyframes typing {
+      from { width: 0 }
+      to { width: 100% }
+    }
+
+    @keyframes blink {
+      from, to { border-color: transparent }
+      50% { border-color: #333; }
+    }
+
+    .final-message {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.5rem;
+      color: #c0396b;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page active" id="page1">
+    <h1 class="typing">❤️🫶🏻 Happy Raksha Bandhan Bhaiya 🫶🏻❤️</h1>
+    <p>No matter how many miles lie between us, the thread of Rakhi still ties our hearts together. Here's a little surprise made just for you...</p>
+    <img src="C:\Users\saksh\OneDrive\Desktop\rakhi.gif" alt="Cartoon Raksha Bandhan" />
+    <div class="falling" id="effect1"></div>
+    <button class="btn" onclick="goToPage(2)">Next 📬</button>
+  </div>
+
+  <div class="page" id="page2">
+    <h1>🫶🏻❤️ Even Miles Apart... 🫶🏻❤️</h1>
+    <p >I know we can’t celebrate this Rakhi like old times — with laughter, fights over sweets, and tying the thread on your wrist. But in my heart, I tied it the moment this day arrived. Because you're always with me... in memories, in blessings, and in love. ❤️</p>
+    <img src="C:\Users\saksh\OneDrive\Desktop\rakhi1.gif" alt="You and Brother Photo" />
+    <div class="falling" id="effect2"></div>
+    <button class="btn" onclick="goToPage(3)">One More Surprise 🍱</button>
+  </div>
+
+  <div class="page" id="page3">
+    <h1>🫶🏻❤️ Our Moments Together 🫶🏻❤️</h1>
+    <p>Here are some of our special memories... scroll to relive them 💖</p>
+    <div class="slider-container">
+      <div class="slider">
+         <img src="C:\Users\saksh\Downloads\WhatsApp Image 2025-08-07 at 9.26.58 PM (1).jpeg" alt="Memory 1" />
+        <img src="C:\Users\saksh\Downloads\WhatsApp Image 2025-08-07 at 7.37.47 PM.jpeg" alt="Memory 2" />
+        <img src="C:\Users\saksh\Downloads\WhatsApp Image 2025-08-07 at 7.35.49 PM.jpeg" alt="Memory 3" />
+        <img src="C:\Users\saksh\Downloads\WhatsApp Image 2025-08-07 at 9.26.58 PM.jpeg" alt="Memory 3" />
+      </div>
+    </div>
+    <button class="button" onclick="goToPage(4)">Next 📸</button>
+  </div>
+
+  <div class="page" id="page4">
+    <h1>🫶🏻❤️ Close Your Eyes for a Moment... 🫶🏻❤️</h1>
+    <p>And imagine me sitting right next to you... tying a rakhi, feeding you sweets, and annoying you as always 😄 Click below to see what I would've given you if I were there...</p>
+    <div class="falling" id="effect4"></div>
+    <button class="btn" onclick="goToPage(5)">Show Me 🎂</button>
+  </div>
+
+  <div class="page" id="page5">
+    <h1>🫶🏻❤️ A Virtual Hug, A Rakhi, and All My Love 🫶🏻❤️</h1>
+    <p>Here’s your virtual Rakhi! May this bond of love always keep us close, no matter where we are. Miss you bhaiya... Happy Raksha Bandhan again! ❤️</p>
+    <img src="C:\Users\saksh\Downloads\WhatsApp Image 2025-08-08 at 8.10.34 PM.jpeg" alt="Real Rakhi" />
+    <p class="final-message">Love you always, your sister 💕</p>
+    <div class="falling" id="effect5"></div>
+  </div>
+
+  <script>
+    let currentPage = 1;
+    function goToPage(num) {
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.getElementById("page" + num).classList.add("active");
+    }
+
+    function createFallEffect(containerId, emoji, count = 15) {
+      const container = document.getElementById(containerId);
+      for (let i = 0; i < count; i++) {
+        const span = document.createElement('span');
+        span.textContent = emoji;
+        span.style.position = 'absolute';
+        span.style.left = Math.random() * 100 + '%';
+        span.style.top = '-2em';
+        span.style.animation = `fall ${5 + Math.random() * 5}s linear infinite`;
+        span.style.fontSize = '20px';
+        container.appendChild(span);
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      createFallEffect("effect1", "❤️", 10);
+      createFallEffect("effect2", "🫶🏻", 10);
+      createFallEffect("effect4", "🫹", 10);
+      createFallEffect("effect5", "💝", 10);
+    });
+  </script>
+</body>
+</html>
